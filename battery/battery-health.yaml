@@ -1,0 +1,11 @@
+metadata:
+    format: Lava-Test Test Definition 1.0
+    name: battery-health
+    description: "Basic battery health test. The test verifies that the battery capacity is above a defined threshold."
+
+params:
+    battery_min_capacity: 40
+
+run:
+    steps:
+        - LAVA=y /bin/sh battery/battery-health-check.sh $battery_min_capacity
