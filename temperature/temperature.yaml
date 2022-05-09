@@ -5,6 +5,6 @@ metadata:
 
 run:
     steps:
-        - lava-test-case temperature-reading --shell grep . /sys/class/thermal/t*/t???
+        - LAVA=y /bin/sh temperature/temperature.sh
 
 
