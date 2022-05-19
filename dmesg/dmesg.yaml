@@ -1,0 +1,8 @@
+metadata:
+    format: Lava-Test Test Definition 1.0
+    name: dmesg
+    description: "Basic dmesg test. The test reports all kernel messages with crit/alert/emerg/err level."
+
+run:
+    steps:
+      - LAVA=y /bin/sh dmesg/dmesg.sh
