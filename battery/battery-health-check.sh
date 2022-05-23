@@ -26,9 +26,12 @@ else
     exit 1
 fi
 
-cap=$(cat "${battery%/type:*}"/capacity)
-if [ "$cap" -gt "$threshold" ]; then
-    test-result battery-capacity --result pass --measurement "$cap"
+if cap=$(cat "${battery%/type:*}"/capacity); then
+    if [ "$cap" -gt "$threshold" ]; then
+        test-result battery-capacity --result pass --measurement "$cap"
+    else
+        test-exception "Battery capacity under $threshold% ($cap%); job exit"
+    fi
 else
-    test-exception "Battery capacity under $threshold% ($cap%); job exit"
+    test-result battery-capacity --result fail
 fi
