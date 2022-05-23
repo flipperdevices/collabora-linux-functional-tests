@@ -18,5 +18,5 @@ fi
 
 for zone in $zones; do
     temp=$(cat "$zone"/temp) && res='pass' || res='fail'
-    test-result "$(basename "${zone}")"-temperature --result "$res" --measurement "$temp" --units m°C
+    test-result "$(cat "$zone"/type)" --result "$res" --measurement "$temp" --units m°C
 done
