@@ -18,7 +18,7 @@ else
     alias test-exception='echo'
 fi
 
-if battery=$(grep Battery /sys/class/power_supply/*/type); then
+if battery=$(grep -l Battery /sys/class/power_supply/*/type); then
     test-result battery-present --result pass
 else
     test-result battery-present --result fail
@@ -26,7 +26,7 @@ else
     exit 1
 fi
 
-if cap=$(cat "${battery%/type:*}"/capacity); then
+if cap=$(cat "${battery%/type}"/capacity); then
     if [ "$cap" -gt "$threshold" ]; then
         test-result battery-capacity --result pass --measurement "$cap"
     else
