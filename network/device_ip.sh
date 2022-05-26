@@ -1,0 +1,33 @@
+#!/bin/sh
+
+set -e
+
+inventory_device_ip=$1
+
+if [ -z "$inventory_device_ip" ]; then
+	echo "No device IP specified"
+	echo "Usage:\t $0 <device_ip>"
+	exit 1
+fi
+
+
+if [ "$LAVA" = "y" ]; then
+	alias test-result='lava-test-case'
+	alias test-exception='lava-test-raise'
+else
+	alias test-result='echo'
+	alias test-exception='echo'
+fi
+
+device_ips=`/sbin/ifconfig |awk -F" " '$1 ~ /^inet$/ && $2 !~ /^127\.0\.0\.1$/ {print $2}'|tr '\n' ' '`
+
+for ip in $device_ips
+do
+	if [ "z$ip" = "z$inventory_device_ip" ]
+	then
+		test-result network-device-ip --result pass 
+		exit 0
+	fi
+done
+
+test-exception "Inventory device_ip '$inventory_device_ip' not match any adress ( $device_ips) on device; job exit"

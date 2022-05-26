@@ -1,0 +1,11 @@
+metadata:
+    format: Lava-Test Test Definition 1.0
+    name: network-device-ip
+    description: "Check if device IP addr match device dictionary device_ip property. IPv4 only."
+
+run:
+    steps:
+        - apt-get update -q --allow-releaseinfo-change
+          # TODO: integrate net-tools to rootfs
+        - DEBIAN_FRONTEND=noninteractive lava-test-case install-base --shell apt-get -q -y install net-tools
+        - LAVA=y /bin/sh network/device_ip.sh $(lava-target-ip)
