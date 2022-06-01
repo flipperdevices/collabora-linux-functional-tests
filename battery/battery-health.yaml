@@ -8,4 +8,5 @@ params:
 
 run:
     steps:
-        - LAVA=y /bin/sh battery/battery-health-check.sh $battery_min_capacity
+        - '[ $battery_disconnected -eq 1 ] && lava-test-case battery-capacity --result skip'
+        - '[ $battery_disconnected -eq 1 ] || LAVA=y /bin/sh battery/battery-health-check.sh $battery_min_capacity'
