@@ -21,9 +21,7 @@ fi
 if battery=$(grep -l Battery /sys/class/power_supply/*/type); then
     test-result battery-present --result pass
 else
-    test-result battery-present --result fail
-    echo "No battery detected"
-    exit 1
+    test-exception "No battery detected; job exit"
 fi
 
 if cap=$(cat "${battery%/type}"/capacity); then
