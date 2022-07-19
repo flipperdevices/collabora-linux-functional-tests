@@ -4,7 +4,7 @@ metadata:
     description: "Basic temperature reading."
 
 params:
-    max_temp_milliC: 60000
+    max_temp_milliC: 80000
 
 run:
     steps:
