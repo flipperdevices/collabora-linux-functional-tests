@@ -1,0 +1,10 @@
+metadata:
+    format: Lava-Test Test Definition 1.0
+    name: lid-state
+    description: "Basic lid state test. The test verifies that the lid is open."
+
+run:
+    steps:
+        - apt-get update -q --allow-releaseinfo-change
+        - DEBIAN_FRONTEND=noninteractive lava-test-case install-base --shell apt-get -q -y install evtest
+        - LAVA=y /bin/sh lid/lid-state.sh
