@@ -1,0 +1,13 @@
+metadata:
+  format: Lava-Test Test Definition 1.0
+  name: stress
+  description: "health check"
+  os:
+    - debian
+  scope:
+    - functional
+  environment:
+    - lava-test-shell
+run:
+  steps:
+    - lava-test-case cpu-stress --shell stress-ng --cpu 0 --cpu-method all -t 1m
