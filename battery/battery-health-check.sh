@@ -18,18 +18,37 @@ else
     alias test-exception='echo'
 fi
 
-if battery=$(grep -l Battery /sys/class/power_supply/*/type); then
+if batteries=$(grep -l Battery /sys/class/power_supply/*/type); then
     test-result battery-present --result pass
 else
     test-exception "No battery detected; job exit"
 fi
 
-if cap=$(cat "${battery%/type}"/capacity); then
-    if [ "$cap" -gt "$threshold" ]; then
-        test-result battery-capacity --result pass --measurement "$cap"
-    else
-        test-exception "Battery capacity under $threshold% ($cap%); job exit"
+for battery in $batteries; do
+    dir=$(basename $(dirname $battery))
+
+    # skip batteries that do not power the whole system
+    if [ -f "$(dirname $battery)/scope" ] && [ $(cat $(dirname $battery)/scope) != "System" ] ; then
+        test-result $dir-capacity --result skip
+        continue
     fi
-else
-    test-result battery-capacity --result fail
-fi
+
+    # test battery capacity
+    if cap=$(cat $(dirname $battery)/capacity); then
+        if [ "$cap" -gt "$threshold" ]; then
+            test-result $dir-capacity --result pass --measurement "$cap"
+        else
+            test-exception "$dir capacity under $threshold% ($cap%); job exit"
+        fi
+    else
+        test-result $dir-capacity --result fail
+    fi
+
+    # report battery status
+    if status=$(cat $(dirname $battery)/status); then
+        echo "$dir status: $status"
+        test-result $dir-status --result pass
+    else
+        test-result $dir-status --result fail
+    fi
+done
