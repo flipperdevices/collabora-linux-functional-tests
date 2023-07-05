@@ -2,9 +2,9 @@
 
 set -e
 
-inventory_device_ip=$1
+dictionary_device_ip=$1
 
-if [ -z "$inventory_device_ip" ]; then
+if [ -z "$dictionary_device_ip" ]; then
 	echo "No device IP specified"
 	echo "Usage:\t $0 <device_ip>"
 	exit 1
@@ -23,11 +23,11 @@ device_ips=`/sbin/ifconfig |awk -F" " '$1 ~ /^inet$/ && $2 !~ /^127\.0\.0\.1$/ {
 
 for ip in $device_ips
 do
-	if [ "z$ip" = "z$inventory_device_ip" ]
+	if [ "z$ip" = "z$dictionary_device_ip" ]
 	then
 		test-result network-device-ip --result pass 
 		exit 0
 	fi
 done
 
-test-exception "Inventory device_ip '$inventory_device_ip' not match any adress ( $device_ips) on device; job exit"
+test-exception "IP address in device dictionary ($dictionary_device_ip) does not match any address on the device ($device_ips); job exit"
