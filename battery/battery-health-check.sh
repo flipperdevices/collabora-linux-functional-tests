@@ -24,6 +24,18 @@ else
     test-exception "No battery detected; job exit"
 fi
 
+if ac=$(grep -l Mains /sys/class/power_supply/*/type); then
+    test-result ac-present --result pass
+    if [ $(cat $(dirname $ac)/online) -eq 1 ]; then
+        test-result ac-online --result pass
+    else
+        test-result ac-online --result fail
+    fi
+else
+    echo "Could not find any info about AC; check kernel configuration."
+    test-result ac-present --result skip
+fi
+
 for battery in $batteries; do
     dir=$(basename $(dirname $battery))
 
@@ -31,6 +43,14 @@ for battery in $batteries; do
     if [ -f "$(dirname $battery)/scope" ] && [ $(cat $(dirname $battery)/scope) != "System" ] ; then
         test-result $dir-capacity --result skip
         continue
+    fi
+
+    # report battery status
+    if status=$(cat $(dirname $battery)/status); then
+        echo "$dir status: $status"
+        test-result $dir-status --result pass
+    else
+        test-result $dir-status --result fail
     fi
 
     # test battery capacity
@@ -42,13 +62,5 @@ for battery in $batteries; do
         fi
     else
         test-result $dir-capacity --result fail
-    fi
-
-    # report battery status
-    if status=$(cat $(dirname $battery)/status); then
-        echo "$dir status: $status"
-        test-result $dir-status --result pass
-    else
-        test-result $dir-status --result fail
     fi
 done
