@@ -5,5 +5,4 @@ metadata:
 
 run:
     steps:
-        - lava-test-case network-test-google --shell 'nc -vz -w 1 google.com 443 || lava-test-raise "Network not able to connect; job exit"'
-        - lava-test-case network-test-kernelorg --shell 'nc -vz -w 1 kernel.org 443 || lava-test-raise "Network not able to connect; job exit"'
+        - LAVA=y /bin/sh network/network.sh
